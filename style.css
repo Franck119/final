@@ -1,0 +1,320 @@
+/* --- Global Reset and Variables --- */
+:root {
+    --primary-color: #ffd700; /* Rich Gold */
+    --secondary-color: #172c43; /* Dark Panel Background */
+    --text-color: #ffffff;
+    --dark-bg: #03041a; /* Very Dark Blue/Black */
+    --font-serif: 'Playfair Display', serif;
+    --font-sans: 'Montserrat', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-sans);
+    color: var(--text-color);
+    background-color: var(--dark-bg);
+    text-align: center;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* --- Background and Overlays (The Glory) --- */
+.background-container {
+    position: relative;
+    min-height: 100vh;
+    /* Deep cosmic background with dark fade */
+    background: radial-gradient(ellipse at bottom, #101633 0%, #03041a 70%);
+    background-attachment: fixed;
+}
+
+/* Star Animation (from previous version) */
+.stars {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -2; /* Below everything */
+}
+/* Star CSS (from previous version) remains here, omitted for brevity */
+
+/* Kremlin Silhouette Overlay (The main visual effect) */
+.kremlin-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 450px; /* Adjust height based on visual needs */
+    z-index: 1; /* Above stars, below content */
+    opacity: 0.9;
+    pointer-events: none;
+    
+    /* Placeholder for the Kremlin image (Replace URL with your own transparent PNG of Kremlin/Church domes) */
+    background-image: url('placeholder-kremlin-silhouette.png'); 
+    background-size: cover;
+    background-position: center top;
+    
+    /* Optional: Add a subtle gold glow/shadow for a divine effect */
+    box-shadow: inset 0 -50px 50px rgba(0, 0, 0, 0.5), 0 0 50px rgba(255, 215, 0, 0.1);
+}
+
+/* Content Wrapper to lift everything above the overlays */
+.content-wrapper {
+    position: relative;
+    z-index: 10;
+    padding-bottom: 50px;
+}
+
+/* --- Header and Hero --- */
+.header {
+    padding: 20px 0 10px;
+    font-size: 0.8em;
+    opacity: 0.7;
+}
+
+.hero-section {
+    padding: 20px 0;
+}
+
+.flag-container { display: flex; justify-content: center; margin-bottom: 10px; }
+.flag { 
+    width: 30px; height: 20px; 
+    background-image: linear-gradient(to bottom, #fff 0 33%, #0039A6 33% 66%, #D52B1E 66% 100%);
+    margin-right: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.hero-section h1 {
+    font-family: var(--font-serif);
+    font-weight: 900;
+    font-size: 4.5em; /* Astounding size */
+    text-transform: uppercase;
+    color: var(--primary-color);
+    letter-spacing: 8px;
+    /* Massive, bright gold glow */
+    text-shadow: 0 0 20px rgba(255, 215, 0, 1), 0 0 40px rgba(255, 215, 0, 0.8), 0 0 60px rgba(255, 215, 0, 0.5);
+    display: inline-block;
+}
+.hero-section .subtitle {
+    font-size: 1.2em;
+    font-style: italic;
+    opacity: 0.9;
+    margin-top: 10px;
+}
+
+/* --- Central Info Panel (Date, Location, Countdown) --- */
+.central-info-panel {
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(8px);
+    border-radius: 10px;
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.info-section {
+    display: flex;
+    justify-content: space-around;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 1em;
+}
+.date-time p:first-child, .location p:first-child { font-weight: 700; color: var(--primary-color); }
+
+.countdown-section {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.timer-box {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--primary-color);
+    padding: 15px 20px;
+    border-radius: 8px;
+    min-width: 80px;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+}
+.timer-box span {
+    display: block;
+    font-size: 2em;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+.timer-box small {
+    display: block;
+    font-size: 0.7em;
+    margin-top: 5px;
+    opacity: 0.8;
+}
+
+/* --- Details and Attributes Panel --- */
+.details-attributes-panel {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 30px;
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+    background: var(--secondary-color);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.invitation-text-small {
+    flex: 1;
+    text-align: left;
+    font-size: 0.9em;
+    line-height: 1.6;
+    opacity: 0.8;
+}
+
+.attributes-wrapper {
+    flex: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: flex-end;
+}
+
+.attribute-box {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    max-width: 200px;
+    min-width: 150px;
+    text-align: center;
+}
+.attribute-title {
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    font-size: 0.8em;
+    color: var(--primary-color);
+}
+
+/* Option Buttons Styling */
+.option-btn {
+    /* ... (Same style as previous version, focusing on gold selection) ... */
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--text-color);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.7em;
+    transition: all 0.3s;
+}
+
+.option-btn.selected {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--dark-bg);
+    font-weight: 700;
+    box-shadow: 0 0 10px var(--primary-color);
+}
+
+/* --- Reservation Section (Two-Column Layout) --- */
+.reservation-section {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 30px;
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+    background: var(--secondary-color);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.reservation-text-left {
+    flex: 1;
+    text-align: left;
+    font-size: 0.9em;
+    line-height: 1.6;
+    opacity: 0.8;
+}
+
+.reservation-form-container {
+    flex: 1.5;
+    text-align: left;
+}
+
+.reservation-form-container h2 {
+    font-size: 1.5em;
+    margin-bottom: 20px;
+    color: var(--primary-color);
+    font-family: var(--font-serif);
+}
+
+#reservation-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+input {
+    padding: 12px 15px;
+    border: none;
+    border-radius: 5px;
+    background-color: rgba(255, 255, 255, 0.9);
+    color: #333;
+    font-size: 1em;
+}
+
+.confirm-btn {
+    background-color: var(--primary-color);
+    color: var(--dark-bg);
+    font-weight: 700;
+    padding: 15px 20px;
+    border: none;
+    border-radius: 5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.3s, transform 0.1s;
+    box-shadow: 0 5px 20px rgba(255, 215, 0, 0.5);
+}
+
+.processing-status, .guarantee {
+    margin-top: 10px;
+    text-align: center;
+}
+
+.guarantee-small {
+    font-size: 0.7em;
+    opacity: 0.6;
+    margin-top: 5px;
+}
+
+/* Media Queries for Responsiveness */
+@media (max-width: 950px) {
+    .details-attributes-panel, .reservation-section {
+        flex-direction: column;
+        max-width: 95%;
+        margin: 20px auto;
+    }
+    .attributes-wrapper {
+        justify-content: center;
+        width: 100%;
+    }
+    .invitation-text-small, .reservation-text-left, .reservation-form-container {
+        text-align: center;
+        width: 100%;
+    }
+    .hero-section h1 {
+        font-size: 3em;
+    }
+    .kremlin-overlay {
+        height: 350px;
+    }
+}
